@@ -1,238 +1,644 @@
-Samuel Pastrano Platform
-Portfolio personal full stack + Blog Gamer/Tech + CMS propio con soporte multiidioma (PT · ES · EN).
+# 🚀 Samuel Pastrano Platform
 
-Tabla de contenidos
+> Portfolio personal full stack + Blog Gamer/Tech + CMS propio con soporte multiidioma (PT · ES · EN).
 
-Descripción general
-Stack tecnológico
-Arquitectura
-Estructura del proyecto
-Instalación local
-Variables de entorno
-Flujo de trabajo Git
-Convención de commits
-Build y deploy
-Seguridad
-Roadmap
-Documentación adicional
+---
 
+## 📚 Tabla de contenidos
 
-Descripción general
-Este repositorio contiene el código completo de la plataforma personal de Samuel Pastrano:
+* [📖 Descripción general](#-descripción-general)
+* [🛠 Stack tecnológico](#-stack-tecnológico)
+* [🏗 Arquitectura](#-arquitectura)
+* [📂 Estructura del proyecto](#-estructura-del-proyecto)
+* [⚙️ Instalación local](#️-instalación-local)
+* [🔐 Variables de entorno](#-variables-de-entorno)
+* [🌿 Flujo de trabajo Git](#-flujo-de-trabajo-git)
+* [📝 Convención de commits](#-convención-de-commits)
+* [🚀 Build y deploy](#-build-y-deploy)
+* [🛡 Seguridad](#-seguridad)
+* [🗺 Roadmap](#-roadmap)
+* [📚 Documentación adicional](#-documentación-adicional)
 
-Portfolio — presentación profesional con animaciones modernas, sección de proyectos y formulario de contacto con validación de teléfono internacional.
-Blog — blog independiente sobre gaming, tecnología y programación, con soporte para imágenes entre párrafos, categorías y monetización con Google AdSense.
-Dashboard CMS — panel de administración privado (accesible solo escribiendo /admin en la URL) para gestionar posts, proyectos y configuraciones del sitio.
-Multiidioma — todo el contenido disponible en portugués (PT), español (ES) e inglés (EN), con detección automática del idioma del navegador.
-Easter egg — página secreta /lab con Spotify embed, visualizador de audio y un minijuego.
+---
 
+# 📖 Descripción general
 
-Stack tecnológico
-Frontend — desplegado en Hostinger (archivos estáticos)
-TecnologíaRolNext.js 14 + TypeScriptFramework principal, genera build estático (output: export)Tailwind CSSEstilos, diseño mobile-firstFramer MotionAnimaciones tipo Apple — scroll reveal, transiciones, staggerreact-i18nextGestión de idiomas en el clienteTanStack QueryFetching de datos, caché, estados de carga y errorZodValidación de formularios y datos de la APIReact Hook FormManejo de formularios (contacto, login admin)TiptapEditor de texto enriquecido para el blog (tipo Notion)react-phone-number-inputCampo de teléfono con bandera, DDI y validación por paísAxiosCliente HTTP para llamadas a la API
-Backend — desplegado en Railway (Node.js persistente)
-TecnologíaRolNode.js + ExpressServidor HTTP y API RESTTypeScriptTipado estáticoPrismaORM para PostgreSQLPostgreSQLBase de datos principalJWTAutenticación stateless (access token en memoria, refresh en cookie)bcryptHash de contraseñasMulterRecepción de archivos subidosCloudinaryAlmacenamiento y CDN de imágenes (optimización, WebP, resize)HelmetCabeceras HTTP de seguridadexpress-rate-limitLímite de intentos en endpoints sensiblescorsControl de origen permitidocookie-parserLectura de cookies HttpOnlynodemailerEnvío de emails desde el formulario de contacto
-Infraestructura
-ServicioUsoHostingerHosting del frontend (solo archivos estáticos, no corre Node)RailwayHosting del backend Node.js + base de datos PostgreSQLCloudinaryCDN de imágenes del blog y proyectosGoogle AdSenseMonetización del blog
+Este repositorio contiene el código completo de la plataforma personal de **Samuel Pastrano**.
 
-Arquitectura
-Diagrama general
+La plataforma está dividida en múltiples módulos conectados entre sí:
+
+## 🎨 Portfolio
+
+Presentación profesional con:
+
+* Animaciones modernas
+* Sección de proyectos
+* Formulario de contacto
+* Validación de teléfono internacional
+* Diseño responsive y mobile-first
+
+---
+
+## 📰 Blog Gamer / Tech
+
+Blog independiente sobre:
+
+* Gaming
+* Tecnología
+* Programación
+* Desarrollo web
+* IA y productividad
+
+Características:
+
+* Editor visual tipo Notion
+* Imágenes entre párrafos
+* Categorías
+* SEO avanzado
+* Monetización con Google AdSense
+
+---
+
+## 🛠 Dashboard CMS
+
+Panel de administración privado accesible únicamente desde:
+
+```txt
+/admin
+```
+
+Funciones:
+
+* CRUD de posts
+* CRUD de proyectos
+* Gestión de imágenes
+* Configuración general del sitio
+* Gestión multiidioma
+
+---
+
+## 🌎 Multiidioma
+
+Todo el contenido disponible en:
+
+* 🇧🇷 Portugués
+* 🇪🇸 Español
+* 🇺🇸 Inglés
+
+Incluye:
+
+* Detección automática del idioma del navegador
+* Cambio manual de idioma
+* Rutas por idioma
+* SEO internacional (`hreflang`)
+
+---
+
+## 🧪 Easter Egg — `/lab`
+
+Zona experimental secreta con:
+
+* Spotify Embed
+* Visualizador de audio
+* Mini juego
+* Experimentos visuales
+* Playground creativo
+
+---
+
+# 🛠 Stack tecnológico
+
+---
+
+# 🎨 Frontend — Hostinger (estático)
+
+> Hostinger únicamente sirve archivos estáticos.
+> Next.js genera HTML/CSS/JS puros usando `output: export`.
+
+| Tecnología               | Rol                                   |
+| ------------------------ | ------------------------------------- |
+| Next.js 14 + TypeScript  | Framework principal                   |
+| Tailwind CSS             | Estilos y diseño responsive           |
+| Framer Motion            | Animaciones avanzadas                 |
+| react-i18next            | Sistema multiidioma                   |
+| TanStack Query           | Fetching y caché                      |
+| Zod                      | Validación de datos                   |
+| React Hook Form          | Formularios                           |
+| Tiptap                   | Editor enriquecido                    |
+| react-phone-number-input | Validación internacional de teléfonos |
+| Axios                    | Cliente HTTP                          |
+
+---
+
+# ⚙ Backend — Railway
+
+| Tecnología         | Rol                           |
+| ------------------ | ----------------------------- |
+| Node.js + Express  | API REST                      |
+| TypeScript         | Tipado estático               |
+| Prisma             | ORM                           |
+| PostgreSQL         | Base de datos                 |
+| JWT                | Autenticación                 |
+| bcrypt             | Hash de contraseñas           |
+| Multer             | Upload de archivos            |
+| Cloudinary         | CDN de imágenes               |
+| Helmet             | Seguridad HTTP                |
+| express-rate-limit | Protección contra brute force |
+| cors               | Control de origen             |
+| cookie-parser      | Manejo de cookies             |
+| nodemailer         | Emails de contacto            |
+
+---
+
+# ☁ Infraestructura
+
+| Servicio       | Uso                  |
+| -------------- | -------------------- |
+| Hostinger      | Hosting del frontend |
+| Railway        | Backend + PostgreSQL |
+| Cloudinary     | CDN de imágenes      |
+| Google AdSense | Monetización         |
+
+---
+
+# 🏗 Arquitectura
+
+# 🔷 Diagrama general
+
+```txt
 [ Usuario / Visitante ]
          │
          ▼
 [ Next.js — Hostinger ]
-  Archivos estáticos
   HTML + CSS + JS
-  React corre en el navegador
+  React en navegador
          │
-         │ HTTPS (solo cuando hay datos dinámicos)
+         │ HTTPS
          ▼
 [ Express API — Railway ]
-  Node.js
-  Autenticación, CRUD, lógica
+  Node.js + lógica backend
          │
     ┌────┴────┐
     ▼         ▼
 [ PostgreSQL ] [ Cloudinary ]
-  Railway DB    Imágenes CDN
+```
 
-Importante: Hostinger NO corre Node.js. El build de Next.js genera archivos HTML/CSS/JS
-puros que Hostinger sirve como cualquier archivo estático. Node corre únicamente en Railway.
+---
 
-Patrón del frontend: Feature-Sliced Design (FSD)
-El frontend está organizado por capas. Cada capa solo puede importar de las capas inferiores:
-app        ← configuración global (providers, router, estilos, i18n)
-pages      ← páginas completas (componen widgets + features)
-widgets    ← bloques de UI reutilizables (navbar, footer)
-features   ← funcionalidades interactivas (auth, crear post, subir imagen)
-entities   ← modelos de negocio (post, user, project)
-shared     ← utilidades, tipos, componentes base sin lógica de negocio
-Patrón del backend: Arquitectura Hexagonal
-El backend está separado en capas que no se mezclan:
-domain         ← lógica de negocio pura, sin dependencias externas
-application    ← casos de uso, orquesta el dominio
-infrastructure ← implementaciones concretas (Prisma, Cloudinary, email)
-interfaces     ← entrada al sistema (rutas HTTP, controllers, middlewares)
+## ⚠ Importante
 
-Estructura del proyecto
+Hostinger **NO ejecuta Node.js**.
+
+El frontend se exporta como archivos estáticos:
+
+```bash
+output: 'export'
+```
+
+Toda la lógica backend corre únicamente en Railway.
+
+---
+
+# 🧩 Arquitectura Frontend — Feature-Sliced Design (FSD)
+
+El frontend está organizado por capas.
+
+Cada capa solo puede importar de las capas inferiores.
+
+```txt
+app
+pages
+widgets
+features
+entities
+shared
+```
+
+---
+
+## 📌 Capas
+
+| Capa     | Responsabilidad                   |
+| -------- | --------------------------------- |
+| app      | Configuración global              |
+| pages    | Páginas completas                 |
+| widgets  | Componentes grandes reutilizables |
+| features | Funcionalidades interactivas      |
+| entities | Modelos de negocio                |
+| shared   | Utilidades y componentes base     |
+
+---
+
+# 🧱 Arquitectura Backend — Hexagonal
+
+Separación clara de responsabilidades:
+
+```txt
+domain
+application
+infrastructure
+interfaces
+```
+
+---
+
+## 📌 Capas backend
+
+| Capa           | Responsabilidad           |
+| -------------- | ------------------------- |
+| domain         | Lógica pura               |
+| application    | Casos de uso              |
+| infrastructure | Prisma, Cloudinary, Email |
+| interfaces     | Controllers y rutas       |
+
+---
+
+# 📂 Estructura del proyecto
+
+```txt
 samuel-pastrano-platform/
 │
-├── frontend/                          # Aplicación Next.js
+├── frontend/
 │   ├── src/
-│   │   ├── app/                       # Configuración global de la app
-│   │   ├── pages/                     # Páginas: home, about, blog, projects, contact, admin
-│   │   ├── widgets/                   # Navbar, Footer, Language Switcher
-│   │   ├── features/                  # Auth, crear post, editar post, subir imágenes, contacto
-│   │   ├── entities/                  # Modelos: user, post, project, category, translation
-│   │   └── shared/                    # API client, hooks, UI base, config, utils, types
-│   ├── public/                        # Fuentes, íconos, imágenes estáticas
-│   ├── next.config.js                 # output: 'export' para Hostinger
+│   │   ├── app/
+│   │   ├── pages/
+│   │   ├── widgets/
+│   │   ├── features/
+│   │   ├── entities/
+│   │   └── shared/
+│   │
+│   ├── public/
+│   ├── next.config.js
 │   ├── tailwind.config.ts
 │   ├── tsconfig.json
 │   └── package.json
 │
-├── backend/                           # API Express
+├── backend/
 │   ├── src/
-│   │   ├── domain/                    # Entidades y lógica de negocio pura
-│   │   ├── application/               # Servicios y casos de uso
-│   │   ├── infrastructure/            # Prisma, Cloudinary, auth, email
-│   │   └── interfaces/                # Controllers, middlewares, rutas HTTP
+│   │   ├── domain/
+│   │   ├── application/
+│   │   ├── infrastructure/
+│   │   └── interfaces/
+│   │
 │   ├── prisma/
-│   │   └── schema.prisma              # Esquema de la base de datos
-│   ├── .env.example                   # Variables de entorno requeridas (sin valores reales)
+│   │   ├── schema.prisma
+│   │
+│   ├── .env.example
 │   └── package.json
 │
-├── docs/                              # Documentación del proyecto
-│   ├── architecture.md                # Decisiones de arquitectura y por qué
-│   ├── database.md                    # Esquema de BD explicado en detalle
-│   ├── deploy.md                      # Paso a paso para Railway + Hostinger
-│   ├── security.md                    # Modelo de seguridad del proyecto
-│   └── tasks/                         # Tareas individuales para agentes IA o colaboradores
+├── docs/
+│   ├── architecture.md
+│   ├── database.md
+│   ├── deploy.md
+│   ├── security.md
+│   └── tasks/
 │
 ├── .github/
-│   └── ISSUE_TEMPLATE/                # Templates para issues de GitHub
+│   └── ISSUE_TEMPLATE/
 │
-├── .gitignore                         # Archivos ignorados por Git
-└── README.md                          # Este archivo
-Ver el README.md dentro de cada carpeta para entender su contenido en detalle.
+├── .gitignore
+└── README.md
+```
 
-Instalación local
-Requisitos previos
+---
 
-Node.js v20 o superior
-npm v10 o superior
-Una cuenta en Railway (para la base de datos)
-Una cuenta en Cloudinary (para imágenes)
+# ⚙️ Instalación local
 
-Pasos
-bash# 1. Clonar el repositorio
+# 📋 Requisitos previos
+
+* Node.js v20+
+* npm v10+
+* Cuenta en Railway
+* Cuenta en Cloudinary
+
+---
+
+# 🚀 Pasos
+
+## 1️⃣ Clonar el repositorio
+
+```bash
 git clone https://github.com/TU_USUARIO/samuel-pastrano-platform.git
+
 cd samuel-pastrano-platform
+```
 
-# 2. Configurar el backend
+---
+
+## 2️⃣ Configurar backend
+
+```bash
 cd backend
-npm install
-cp .env.example .env
-# Editar .env con tus valores reales
 
-# 3. Crear las tablas en la base de datos
+npm install
+
+cp .env.example .env
+```
+
+Editar `.env` con tus valores reales.
+
+---
+
+## 3️⃣ Crear la base de datos
+
+```bash
 npx prisma migrate dev --name init
+```
 
-# 4. Iniciar el backend
+---
+
+## 4️⃣ Iniciar backend
+
+```bash
 npm run dev
-# API disponible en: http://localhost:3001
+```
 
-# 5. En otra terminal, configurar el frontend
+API:
+
+```txt
+http://localhost:3001
+```
+
+---
+
+## 5️⃣ Configurar frontend
+
+```bash
 cd ../frontend
+
 npm install
+
 cp .env.example .env
-# Editar .env con: NEXT_PUBLIC_API_URL=http://localhost:3001
+```
 
-# 6. Iniciar el frontend
+Agregar:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:3001
+```
+
+---
+
+## 6️⃣ Iniciar frontend
+
+```bash
 npm run dev
-# App disponible en: http://localhost:3000
+```
 
-Variables de entorno
-Nunca subas archivos .env al repositorio. El .gitignore ya los excluye.
-Cada parte del proyecto tiene su propio .env.example con todos los campos necesarios y comentarios explicando de dónde obtener cada valor:
+Frontend:
 
-backend/.env.example — DATABASE_URL, JWT secrets, Cloudinary keys, configuración del servidor
-frontend/.env.example — URL de la API
+```txt
+http://localhost:3000
+```
 
+---
 
-Flujo de trabajo Git
-Este proyecto usa GitFlow con tres tipos de ramas:
-main          ← producción, siempre estable y deployable
-develop       ← integración continua, base para nuevas features
-feature/*     ← una rama por feature, se mergea a develop al completar
-fix/*         ← correcciones de bugs
-Flujo estándar para una nueva feature
-bash# Siempre partir desde develop actualizado
+# 🔐 Variables de entorno
+
+⚠ Nunca subas archivos `.env` al repositorio.
+
+El `.gitignore` ya los excluye automáticamente.
+
+---
+
+## Backend
+
+```txt
+backend/.env.example
+```
+
+Incluye:
+
+* DATABASE_URL
+* JWT_SECRET
+* CLOUDINARY_API_KEY
+* SMTP_CONFIG
+* SERVER_PORT
+
+---
+
+## Frontend
+
+```txt
+frontend/.env.example
+```
+
+Incluye:
+
+* NEXT_PUBLIC_API_URL
+
+---
+
+# 🌿 Flujo de trabajo Git
+
+Este proyecto usa **GitFlow**.
+
+---
+
+# 🌳 Ramas
+
+| Rama      | Uso                    |
+| --------- | ---------------------- |
+| main      | Producción             |
+| develop   | Integración            |
+| feature/* | Nuevas funcionalidades |
+| fix/*     | Correcciones           |
+
+---
+
+# 🔄 Flujo estándar
+
+```bash
 git checkout develop
+
 git pull origin develop
 
-# Crear rama para la feature
-git checkout -b feature/nombre-descriptivo
+git checkout -b feature/nombre-feature
+```
 
-# Trabajar con commits frecuentes y descriptivos
+---
+
+## Commits frecuentes
+
+```bash
 git add .
-git commit -m "feat(scope): descripción corta de lo que se hizo"
 
-# Cuando la feature está lista y testeada localmente
+git commit -m "feat(scope): descripción"
+```
+
+---
+
+## Merge a develop
+
+```bash
 git checkout develop
-git merge feature/nombre-descriptivo
+
+git merge feature/nombre-feature
+
 git push origin develop
+```
 
-# Para llevar a producción (cuando develop está estable)
+---
+
+## Producción
+
+```bash
 git checkout main
+
 git merge develop
+
 git push origin main
-# Railway hace deploy automático al detectar el push a main
+```
 
-Convención de commits
-Formato: tipo(scope): descripción en minúsculas
-TipoCuándo usarlofeatNueva funcionalidadfixCorrección de bugdocsSolo documentaciónstyleFormato, espacios (sin cambios de lógica)refactorRefactorización sin cambio de comportamientotestAgregar o corregir testschoreTareas de mantenimiento (actualizar deps, configs)
-Ejemplos reales:
-feat(navbar): add responsive hamburger menu with Framer Motion
-feat(blog): add Tiptap editor with image upload between paragraphs
-feat(auth): implement JWT refresh token rotation with HttpOnly cookie
-fix(contact-form): correct phone number validation for Brazilian numbers
-docs(deploy): add .htaccess configuration for Hostinger routing
-chore(deps): update Prisma to v5.10
+Railway hace deploy automático al detectar cambios en `main`.
 
-Build y deploy
-Backend → Railway (automático)
-Railway detecta cada push a main y hace deploy automáticamente.
-bashgit push origin main   # suficiente — Railway se encarga del resto
-Para correr migraciones en producción después de cambios en el schema:
-En Railway → panel del servicio → "Run command" → npx prisma migrate deploy
-Frontend → Hostinger (manual)
-bashcd frontend
+---
 
-# Asegurarse que .env tiene la URL de Railway (no localhost)
-# NEXT_PUBLIC_API_URL=https://tu-api.railway.app
+# 📝 Convención de commits
+
+Formato:
+
+```txt
+tipo(scope): descripción
+```
+
+---
+
+# 📌 Tipos
+
+| Tipo     | Uso                 |
+| -------- | ------------------- |
+| feat     | Nueva funcionalidad |
+| fix      | Corrección          |
+| docs     | Documentación       |
+| style    | Formato             |
+| refactor | Refactorización     |
+| test     | Tests               |
+| chore    | Mantenimiento       |
+
+---
+
+# ✅ Ejemplos
+
+```txt
+feat(navbar): add responsive mobile menu
+
+feat(blog): add tiptap editor with image uploads
+
+feat(auth): implement jwt refresh token rotation
+
+fix(contact-form): correct brazilian phone validation
+
+docs(deploy): add hostinger htaccess config
+
+chore(deps): update prisma
+```
+
+---
+
+# 🚀 Build y deploy
+
+# ⚙ Backend → Railway
+
+Deploy automático:
+
+```bash
+git push origin main
+```
+
+---
+
+## Migraciones en producción
+
+```bash
+npx prisma migrate deploy
+```
+
+---
+
+# 🌐 Frontend → Hostinger
+
+```bash
+cd frontend
 
 npm run build
-# Genera la carpeta /out con todos los archivos estáticos
-Subir el contenido de la carpeta out/ a public_html/ en Hostinger via FTP o el panel de archivos.
-Ver docs/deploy.md para el paso a paso completo incluyendo la configuración del .htaccess.
+```
 
-Seguridad
+Se genera:
 
-Los archivos .env nunca se suben al repositorio (.gitignore)
-Las credenciales del admin solo existen en variables de entorno de Railway
-El panel /admin no tiene ningún link visible en el sitio — solo accesible escribiendo la URL
-El access token JWT se guarda en memoria del navegador (nunca en localStorage)
-El refresh token vive en una cookie HttpOnly — JavaScript no puede leerla
-Rate limit en el endpoint /auth/login: máximo 5 intentos por IP cada 15 minutos
-Todas las cabeceras HTTP de seguridad configuradas con Helmet
+```txt
+/out
+```
 
-Ver docs/security.md para el modelo de seguridad completo.
+Subir contenido de `/out` a:
 
-Roadmap
-FaseDescripciónRama sugerida1Infraestructura base — Next.js, Express, Prisma, Railway, Cloudinaryfeature/phase-1-infra2Frontend core — layout, navbar, footer, dark mode, language switcherfeature/phase-2-frontend-core3Páginas principales — Home, About, Projects, Contact con formulariofeature/phase-3-main-pages4Backend + Auth — Express API, JWT, cookies seguras, middlewarefeature/phase-4-backend-auth5Dashboard CMS — login admin, CRUD posts, CRUD proyectos, uploadsfeature/phase-5-dashboard6Multiidioma — i18n, traducciones en DB, rutas por idioma, hreflangfeature/phase-6-i18n7Blog completo + SEO — sitemap, Open Graph, schema.org, AdSensefeature/phase-7-blog-seo8Easter egg + extras — página /lab, Spotify, visualizador, minijuegofeature/phase-8-extras
+```txt
+public_html/
+```
 
-Documentación adicional
-ArchivoContenidodocs/architecture.mdDecisiones de arquitectura y justificación de cada eleccióndocs/database.mdEsquema completo de la base de datos con explicación de cada tabladocs/deploy.mdGuía paso a paso para Railway y Hostingerdocs/security.mdModelo de seguridad — auth, variables, protección de rutasdocs/tasks/TASK-TEMPLATE.mdTemplate para crear tareas para agentes IA o colaboradoresdocs/tasks/TASK-XXX-*.mdTareas individuales con contexto mínimo necesario para ejecutarlas
+---
 
-Proyecto de Samuel Pastrano
+# 🛡 Seguridad
+
+## 🔒 Protección general
+
+* `.env` ignorados por Git
+* Credenciales admin solo en Railway
+* `/admin` sin links visibles
+* JWT access token en memoria
+* Refresh token en cookie HttpOnly
+* Helmet configurado
+* Rate limit en login
+
+---
+
+## 🚫 Protección brute force
+
+```txt
+/auth/login
+```
+
+Máximo:
+
+```txt
+5 intentos cada 15 minutos por IP
+```
+
+---
+
+# 🗺 Roadmap
+
+| Fase | Descripción          | Rama                          |
+| ---- | -------------------- | ----------------------------- |
+| 1    | Infraestructura base | feature/phase-1-infra         |
+| 2    | Frontend core        | feature/phase-2-frontend-core |
+| 3    | Páginas principales  | feature/phase-3-main-pages    |
+| 4    | Backend + Auth       | feature/phase-4-backend-auth  |
+| 5    | Dashboard CMS        | feature/phase-5-dashboard     |
+| 6    | Multiidioma          | feature/phase-6-i18n          |
+| 7    | Blog + SEO           | feature/phase-7-blog-seo      |
+| 8    | Easter Egg + extras  | feature/phase-8-extras        |
+
+---
+
+# 📚 Documentación adicional
+
+| Archivo                     | Contenido                  |
+| --------------------------- | -------------------------- |
+| docs/architecture.md        | Arquitectura del proyecto  |
+| docs/database.md            | Base de datos              |
+| docs/deploy.md              | Deploy Railway + Hostinger |
+| docs/security.md            | Seguridad                  |
+| docs/tasks/TASK-TEMPLATE.md | Template de tareas         |
+| docs/tasks/TASK-XXX.md      | Tareas individuales        |
+
+---
+
+# 👨‍💻 Proyecto de Samuel Pastrano
+
+> Full Stack Developer · Designer · Creative Builder
+
+```txt
+"Construyendo una plataforma personal escalable,
+moderna y preparada para crecer."
+```
